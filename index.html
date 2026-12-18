@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thekla Bristol — What's On</title>
 <meta name="description" content="Gigs and club nights this week at Thekla, the floating venue in Bristol's harbour. Tap an event to buy tickets.">
-<meta name="theme-color" content="#0b1019">
+<meta name="theme-color" content="#0b1222">
 <meta property="og:title" content="Thekla Bristol — What's On">
 <meta property="og:description" content="Gigs and club nights this week on the boat. Tap for tickets.">
 <meta property="og:type" content="website">
@@ -29,8 +29,23 @@
 <link rel="apple-touch-icon" href="assets/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Big+Shoulders+Stencil+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap">
+<!-- Brand fonts: Oswald stands in for Garage Gothic, Montserrat for Gotham (the real fonts are licensed and stay off public sites) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@500;600;700;900&display=swap">
 <link rel="stylesheet" href="styles.css">
+<!-- GA:start — Google Analytics (G-VX16WT108K). Consent mode: no cookies until the visitor taps "Allow".
+     Cross-domain linking lets Fatsoma purchases be credited to visits from this page. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+  try { if (localStorage.getItem('thekla-consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-VX16WT108K', { linker: { domains: ['fatsoma.com', 'alttickets.com', 'skiddle.com'] } });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VX16WT108K"></script>
+<!-- GA:end -->
+<!-- Umami analytics (no cookies). Only counts visits on the live domain; pop-up cards (#…) don't count as extra page views. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="a3244469-e41e-4b79-afeb-b7587a4b326e" data-domains="links.theklabristol.co.uk" data-exclude-hash="true"></script>
 <!-- Anonymous visit counter (no cookies). The address is filled in by the deploy workflow. -->
 <meta name="thekla-counter" content="__COUNTER_URL__">
 <script>
@@ -88,9 +103,12 @@
   </div>
 </header>
 
+<!-- Notice banner: set in the admin portal (/admin) -->
+<div class="notice wrap" id="notice" role="status" hidden></div>
+
 <main class="wrap layout" id="main">
   <aside class="side">
-  <p class="about">
+  <p class="about" data-edit="about" data-edit-label="About (top of page)">
     A converted German cargo ship moored in Bristol’s harbour, and one of the UK’s best-loved small venues.
   </p>
 
@@ -104,8 +122,8 @@
   <!-- ============ EDIT ME: link buttons ============ -->
   <section class="block side-links" aria-label="Links">
     <ul class="links">
-      <li><a class="feature" href="https://www.alttickets.com/venue/bristol/thekla" target="_blank" rel="noopener" data-track="Link|All gigs">All gigs <span>On Alt Tickets →</span></a></li>
-      <li><a class="feature" href="https://www.fatsoma.com/p/thekla" target="_blank" rel="noopener" data-track="Link|All club nights">All club nights <span>On Fatsoma →</span></a></li>
+      <li><a class="feature" href="https://www.alttickets.com/venue/bristol/thekla?utm_source=thekla_links&amp;utm_medium=referral&amp;utm_campaign=all_gigs" target="_blank" rel="noopener" data-track="Link|All gigs">All gigs <span>On Alt Tickets →</span></a></li>
+      <li><a class="feature" href="https://www.fatsoma.com/p/thekla?utm_source=thekla_links&amp;utm_medium=referral&amp;utm_campaign=all_club_nights" target="_blank" rel="noopener" data-track="Link|All club nights">All club nights <span>On Fatsoma →</span></a></li>
       <li><button type="button" data-sheet="getting-here" aria-haspopup="dialog">Getting to Thekla <span class="opens">Map &amp; parking <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></button></li>
       <li><button type="button" data-sheet="faq" aria-haspopup="dialog">FAQs <span class="opens">Tickets, entry, times <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></button></li>
       <li><button type="button" data-sheet="accessibility" aria-haspopup="dialog">Accessibility <span class="opens">Access info <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></button></li>
@@ -152,7 +170,7 @@
   <address>Thekla · The Grove, East Mud Dock, Bristol BS1 4RB</address>
   <span class="contact"><a href="mailto:office@theklabristol.co.uk">office@theklabristol.co.uk</a> · <a href="tel:+441179293301">0117 929 3301</a></span>
   <span id="updated"></span>
-  <span class="privacy">We count visits anonymously. No cookies, no personal data.</span>
+  <span class="privacy">We count visits anonymously. Google Analytics cookies are only used if you allow them. <button type="button" class="linkish" data-consent-open>Cookie settings</button></span>
 </footer>
 
 <!-- ============ EDIT ME: pop-up sheets ============ -->
@@ -195,15 +213,15 @@
           <span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9.5 16V8h3.2a2.4 2.4 0 0 1 0 4.8H9.5"/></svg></span>
           <div>
             <h3>Parking</h3>
-            <p>The Grove council car park is directly outside. It’s pay &amp; display, or you can pay with the RingGo app. Disabled bays are available.</p>
-            <p>There’s more parking in the Mud Dock car park.</p>
+            <div data-edit="getting.parking" data-edit-mode="block" data-edit-label="Getting here · Parking"><p>The Grove council car park is directly outside. It’s pay &amp; display, or you can pay with the RingGo app. Disabled bays are available.</p>
+            <p>There’s more parking in the Mud Dock car park.</p></div>
           </div>
         </div>
         <div class="info">
           <span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 21v-3M16 21v-3"/><circle cx="8.5" cy="14.5" r=".8"/><circle cx="15.5" cy="14.5" r=".8"/></svg></span>
           <div>
             <h3>Buses</h3>
-            <p>Buses stop at Queen Square and The Centre. Both are a short walk away, through or around Queen Square.</p>
+            <p data-edit="getting.buses" data-edit-label="Getting here · Buses">Buses stop at Queen Square and The Centre. Both are a short walk away, through or around Queen Square.</p>
             <ul class="stops">
               <li><b>Q1</b> Queen Square</li>
               <li><b>C4</b> The Centre</li>
@@ -227,28 +245,28 @@
     <div class="sheet-scroll">
       <p class="eyebrow">Plan your visit</p>
       <h2 id="ax-title" class="sheet-title">Accessibility</h2>
-      <p class="lede">Because the venue is a converted cargo ship, disabled access can be difficult, but we’ll do our absolute best to accommodate you.</p>
+      <p class="lede" data-edit="access.intro" data-edit-label="Accessibility · Intro">Because the venue is a converted cargo ship, disabled access can be difficult, but we’ll do our absolute best to accommodate you.</p>
 
       <div class="info-list">
         <div class="info">
           <span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20v-6h12v6M8 14V9h8v5M3 9h18"/></svg></span>
           <div>
             <h3>Reserved balcony seating</h3>
-            <p>Book seats in advance on our balcony for a great view of the stage.</p>
-            <p class="note">There are nine standard sized steps between the door and the balcony, so please plan accordingly if you’re a wheelchair user.</p>
+            <p data-edit="access.balcony" data-edit-label="Accessibility · Balcony seating">Book seats in advance on our balcony for a great view of the stage.</p>
+            <p class="note" data-edit="access.steps" data-edit-label="Accessibility · Steps note">There are nine standard sized steps between the door and the balcony, so please plan accordingly if you’re a wheelchair user.</p>
           </div>
         </div>
         <div class="info">
           <span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="16.5" cy="8" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13 20a4 4 0 0 1 8 0"/></svg></span>
           <div>
             <h3>Free companion tickets</h3>
-            <p>If you need a carer to come with you, their ticket is free. Just show proof of your original ticket purchase.</p>
+            <p data-edit="access.companion" data-edit-label="Accessibility · Companion tickets">If you need a carer to come with you, their ticket is free. Just show proof of your original ticket purchase.</p>
           </div>
         </div>
       </div>
 
       <div class="contact-card">
-        <p>To arrange balcony access or companion tickets, or for any other accessibility questions, email us:</p>
+        <p data-edit="access.contact" data-edit-label="Accessibility · Contact line">To arrange balcony access or companion tickets, or for any other accessibility questions, email us:</p>
         <a class="btn primary" data-track="Email|accessibility" href="mailto:office@theklabristol.co.uk?subject=Accessibility%20enquiry">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
           Email the office
@@ -273,8 +291,8 @@
     <div class="sheet-scroll">
       <p class="eyebrow">Left something behind?</p>
       <h2 id="lp-title" class="sheet-title">Lost property</h2>
-      <p class="lede">If you’ve left something behind at the boat, drop us a line with:</p>
-      <p class="note-line">We keep lost items for 28 days. After that they’re donated to charity.</p>
+      <p class="lede" data-edit="lost.intro" data-edit-label="Lost property · Intro">If you’ve left something behind at the boat, drop us a line with:</p>
+      <p class="note-line" data-edit="lost.keep" data-edit-label="Lost property · How long we keep items">We keep lost items for 28 days. After that they’re donated to charity.</p>
 
       <div class="info-list">
         <div class="info">
@@ -315,6 +333,7 @@
     <div class="sheet-scroll">
       <p class="eyebrow">Good to know</p>
       <h2 id="faq-title" class="sheet-title">FAQs</h2>
+      <div id="faq-groups">
       <h3 class="faq-group">Tickets</h3>
       <div class="faq-list">
         <details class="faq"><summary>Can I buy a ticket on the door?</summary><div class="faq-a"><p>Yes, as long as the show hasn’t sold out.</p></div></details>
@@ -334,15 +353,16 @@
       <h3 class="faq-group">On the night</h3>
       <div class="faq-list">
         <details class="faq"><summary>What time do things finish?</summary><div class="faq-a"><p><b>Gigs</b> finish by our 10pm curfew.</p><p><b>Club nights</b> run 10pm–3am or 4am, Thursday to Saturday, plus Wednesdays in term time. Last entry is 1:30–2am depending on the night.</p></div></details>
-        <details class="faq"><summary>What are tonight’s stage times?</summary><div class="faq-a"><p>We post set times on our socials on the day. Follow us on <a href="https://www.instagram.com/theklabris/" target="_blank" rel="noopener">Instagram</a> and <a href="https://www.facebook.com/theklabristol" target="_blank" rel="noopener">Facebook</a>.</p></div></details>
+        <details class="faq"><summary>What are tonight’s stage times?</summary><div class="faq-a"><p>When they’re confirmed, they show under tonight’s event on this page. We also post set times on our socials on the day. Follow us on <a href="https://www.instagram.com/theklabris/" target="_blank" rel="noopener">Instagram</a> and <a href="https://www.facebook.com/theklabristol" target="_blank" rel="noopener">Facebook</a>.</p></div></details>
         <details class="faq"><summary>Will there be strobe lighting?</summary><div class="faq-a"><p>Most shows use some strobe lighting. If you’re worried about a particular show, get in touch and we’ll help where we can.</p></div></details>
         <details class="faq"><summary>What safety measures are in place?</summary><div class="faq-a"><p>Our staff are always on hand if you have a concern. Security search bags on the door, and CCTV runs throughout.</p></div></details>
         <details class="faq"><summary>Can I book for a group at a club night?</summary><div class="faq-a"><p>Yes. Message us on Facebook, or email <a href="mailto:office@theklabristol.co.uk?subject=Group%20booking">office@theklabristol.co.uk</a>.</p></div></details>
         <details class="faq"><summary>Does Thekla set sail on the night?</summary><div class="faq-a"><p>Unfortunately not.</p></div></details>
       </div>
+      </div>
 
       <div class="contact-card">
-        <p>Can’t find your answer? The office is open 12pm–6pm.</p>
+        <p data-edit="faq.contact" data-edit-label="FAQs · Contact line">Can’t find your answer? The office is open 12pm–6pm.</p>
         <a class="btn primary" data-track="Email|faq" href="mailto:office@theklabristol.co.uk">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
           Email the office
@@ -371,8 +391,18 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+<div class="consent" id="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can we use Google Analytics cookies? They help us see which listings sell tickets. <a href="https://www.theklabristol.co.uk/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></p>
+  <div class="consent-actions">
+    <button type="button" class="btn secondary" data-consent="denied">No thanks</button>
+    <button type="button" class="btn primary" data-consent="granted">Allow</button>
+  </div>
+</div>
+
 <noscript><div class="noscript">This page needs JavaScript for the listings. You can find every gig on <a href="https://www.alttickets.com/venue/bristol/thekla">Alt Tickets</a> and every club night on <a href="https://www.fatsoma.com/p/thekla">Fatsoma</a>.</div></noscript>
+<script src="config.js" defer></script>
 <script src="track.js" defer></script>
+<script src="live.js" defer></script>
 <script src="app.js" defer></script>
 <script src="sheets.js" defer></script>
 <script src="motion.js" defer></script>

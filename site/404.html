@@ -2,20 +2,24 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#bd1212">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · Thekla Bristol</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://use.typekit.net/bzx4iqd.css">
 <style>
+  /* A loud moment: navy flash (Jamie Muck) down both sides of Thekla red, text in the clear middle */
   :root { color-scheme: dark; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box;
-    background: #0b1222; color: #f2e8d5; border-top: 6px solid #e52342;
-    font: 400 16px/1.5 'gotham', 'Montserrat', 'Helvetica Neue', Arial, sans-serif; text-align: center; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 92px; box-sizing: border-box;
+    background: url(/assets/flash/flash-side-left-navy.webp) left top / 84px auto repeat-y,
+                url(/assets/flash/flash-side-right-navy.webp) right top / 84px auto repeat-y, #bd1212;
+    color: #fff; font: 400 16px/1.5 'gotham', 'Montserrat', 'Helvetica Neue', Arial, sans-serif; text-align: center; }
+  @media (min-width: 700px) { body { padding-inline: 280px; background-size: 260px auto, 260px auto, auto; } }
   h1 { font: 800 60px/1 'garage-gothic', 'Oswald', 'Arial Narrow', Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; margin: 0 0 10px; }
-  p { margin: 0 0 22px; color: #c9c2b5; }
-  a { display: inline-block; padding: 14px 20px 13px; background: #e52342; color: #fff; text-decoration: none;
+  p { margin: 0 0 22px; color: #fff; }
+  a { display: inline-block; padding: 14px 20px 13px; background: #001e28; color: #fff; text-decoration: none;
     font: 700 20px/1 'garage-gothic', 'Oswald', 'Arial Narrow', Impact, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
-  a:hover { background: #f2e8d5; color: #0b1222; }
+  a:hover { background: #fff; color: #001e28; }
 </style>
 </head>
 <body>

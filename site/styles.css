@@ -813,10 +813,10 @@ dialog.sheet.no-dialog { z-index: 90; background: rgba(5, 8, 14, 0.62); }
      degrees off straight; they're the only thing allowed off the grid.
    ===================================================================== */
 :root {
-  --navy: #0b1222;        /* the ground (~45%) */
-  --cream: #f2e8d5;       /* the paper; text on navy */
-  --offwhite: #f3efe7;    /* second background: pop-up cards, cookie bar */
-  --red: #e52342;         /* the voice: date boxes, Tickets, accents */
+  --navy: #001e28;        /* the ground (~45%) — Thekla navy */
+  --cream: #f6eede;       /* the paper; text on navy */
+  --offwhite: #f7f7f7;    /* second background: pop-up cards, footer, cookie bar */
+  --red: #bd1212;         /* the voice: date boxes, Tickets, accents — Thekla red */
   --pink: #ff6aa8;        /* Thekla Club pink: club nights only, never body text */
   --hull: var(--navy);
   --thekla-red: var(--red);
@@ -824,7 +824,7 @@ dialog.sheet.no-dialog { z-index: 90; background: rgba(5, 8, 14, 0.62); }
   --fog: #a7adba;
   --line: rgba(242, 232, 213, 0.16);
   --deck: var(--navy);
-  --deck-2: #141c30;
+  --deck-2: #0a2a35;
   --gig: var(--red);
   --club: var(--pink);
   --ok: #8fe3b4;
@@ -1016,7 +1016,7 @@ html.intro .opener { background: var(--navy); }
   background: var(--offwhite); color: var(--navy); border-radius: 0; box-shadow: none;
   border-top: 6px solid var(--red);
 }
-dialog.sheet::backdrop { background: rgba(5, 8, 16, 0.78); -webkit-backdrop-filter: none; backdrop-filter: none; }
+dialog.sheet::backdrop { background: rgba(0, 16, 22, 0.8); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .sheet-grab { background: rgba(11, 18, 34, 0.3); border-radius: 0; }
 .sheet-close { border-radius: 0; background: var(--navy); color: #fff; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .sheet-close:active { background: var(--red); }
@@ -1114,3 +1114,31 @@ dialog.sheet::backdrop { background: rgba(5, 8, 16, 0.78); -webkit-backdrop-filt
 @media (min-width: 600px) { h1 { font-size: 64px; } }
 .hero-id { z-index: 3; }
 .socials a { text-transform: none; letter-spacing: .01em; font-size: 13px; }
+
+/* =====================================================================
+   Thekla flash (artwork by Jamie Muck), per the guidelines:
+   frame, don't fill; red flash on off-white only; never behind text.
+   Images in assets/flash/ were laid out from the supplied vectors.
+   ===================================================================== */
+/* Footer becomes the off-white paper, with a band of flash along its top edge */
+footer {
+  --cream: var(--navy); --fog: #4d5966;
+  background: var(--offwhite); color: var(--navy); border-top: 0;
+  box-shadow: 0 0 0 100vmax var(--offwhite); clip-path: inset(0 -100vmax);
+  margin-top: 40px; padding-top: 0; padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+}
+footer a, footer .contact a { color: var(--navy); }
+footer > * { min-width: 0; overflow-wrap: anywhere; }
+footer .linkish { color: var(--navy); }
+.flash-band {
+  position: relative; width: 100vw; margin-left: calc(50% - 50vw);
+  height: 96px; overflow: hidden; margin-bottom: 18px;
+}
+.flash-band img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; height: 96px; width: auto; max-width: none; }
+@media (min-width: 980px) {
+  .flash-band { height: 120px; margin-bottom: 22px; }
+  .flash-band img { height: 120px; }
+}
+/* Pop-up info cards: a strip of flash closes the card */
+.flash-strip { margin: 8px -20px calc(-24px - env(safe-area-inset-bottom, 0px)); height: 80px; overflow: hidden; position: relative; }
+.flash-strip img { position: absolute; left: 50%; bottom: 4px; translate: -50% 0; height: 80px; width: auto; max-width: none; }
